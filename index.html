@@ -45,7 +45,7 @@
   .stats-bar { background-color: var(--bg-tint); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 40px 32px; }
   .stats-inner { background-color: var(--bg-tint); max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
   .stat { background-color: var(--bg-tint); color: var(--dark); }
-  .stat-value { background-color: var(--bg-tint); color: var(--dark); font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; line-height: 1.1; display: block; }
+  .stat-value { background-color: var(--bg-tint); color: var(--dark); font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; line-height: 1.1; display: block; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
   .stat-label { background-color: var(--bg-tint); color: var(--light); font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; display: block; margin-top: 6px; }
   .about-grid { background-color: var(--bg); display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
   .about-body { background-color: var(--bg); color: var(--mid); font-size: 15px; line-height: 1.8; margin-bottom: 16px; }
@@ -55,7 +55,7 @@
   .service-item { background-color: var(--bg-warm); color: var(--dark); padding: 32px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 48px 1fr; gap: 20px; align-items: start; }
   .service-item:nth-child(odd) { padding-right: 40px; }
   .service-item:nth-child(even) { padding-left: 40px; border-left: 1px solid var(--rule); }
-  .service-num { background-color: var(--bg-warm); color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; line-height: 1; padding-top: 2px; }
+  .service-num { background-color: var(--bg-warm); color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; line-height: 1; padding-top: 2px; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
   .service-name { background-color: var(--bg-warm); color: var(--dark); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
   .service-desc { background-color: var(--bg-warm); color: var(--mid); font-size: 14px; line-height: 1.7; }
   .work-header { background-color: var(--bg); display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; }
@@ -90,12 +90,33 @@
   .form-note { background-color: var(--bg); color: var(--light); font-size: 12px; margin-top: 8px; font-style: italic; }
   .btn-submit { background-color: var(--gold); color: var(--bg); border: none; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding: 16px 32px; cursor: pointer; margin-top: 8px; width: 100%; }
   .btn-submit:hover { background-color: var(--gold-light); }
+  /* Added 2026-08-18 with the send handler: the form had no error or confirmation states because it had no behaviour at all. */
+  .form-input.is-error, .form-select.is-error, .form-textarea.is-error { border-color: #C4664F; border-bottom-color: #C4664F; }
+  .field-error { background-color: var(--bg); color: #D98C74; font-size: 12px; margin-top: 6px; display: none; }
+  .field-error.show { display: block; }
+  .form-status { background-color: var(--bg); font-size: 13px; line-height: 1.6; margin-top: 16px; padding: 14px 16px; border-left: 2px solid var(--gold); display: none; }
+  .form-status.show { display: block; }
+  .form-status.ok { color: var(--dark); }
+  .form-status.bad { color: #D98C74; border-left-color: #C4664F; }
+  .form-status a { color: var(--gold); }
   footer { background-color: var(--bg-tint); border-top: 1px solid var(--rule); color: var(--dark); padding: 40px 32px; }
   .footer-inner { background-color: var(--bg-tint); max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
   .footer-wordmark { background-color: var(--bg-tint); color: var(--dark); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
   .footer-wordmark span { background-color: var(--bg-tint); color: var(--gold); }
   .footer-tagline { background-color: var(--bg-tint); color: var(--light); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
   .footer-copy { background-color: var(--bg-tint); color: var(--light); font-size: 12px; }
+  /* Tablet / small-laptop / half-width-window range. Added 2026-08-18: the page previously had ONE breakpoint (680px), so every width from 681px up to full desktop got the desktop layout squeezed. Sits before the 680px block so the narrower rules still win below 680. */
+  @media (max-width: 1024px) {
+    nav { padding: 0 24px; } section { padding: 72px 24px; } .hero { padding: 72px 24px; }
+    .work-grid-3 { grid-template-columns: 1fr 1fr; }
+    .services-grid { column-gap: 32px; } .how-grid { column-gap: 32px; }
+    .about-grid { gap: 32px; } .contact-grid { gap: 40px; }
+  }
+  @media (max-width: 860px) {
+    .stats-inner { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
+    .about-grid { grid-template-columns: 1fr; } .contact-grid { grid-template-columns: 1fr; }
+    .how-grid { grid-template-columns: 1fr; }
+  }
   @media (max-width: 680px) {
     nav { padding: 0 20px; } .nav-right .nav-link { display: none; } .hero { padding: 56px 20px; } section { padding: 56px 20px; }
     .stats-inner { grid-template-columns: repeat(2, 1fr); } .about-grid { grid-template-columns: 1fr; gap: 32px; }
@@ -176,13 +197,12 @@
     <div class="work-header">
       <div>
         <div class="section-eyebrow">Our Work</div>
-        <h2 class="section-title" style="margin-bottom:0;">The work<br>will show you.</h2>
+        <h2 class="section-title" style="margin-bottom:0;">The work <br>will show you.</h2>
       </div>
       <a href="#contact" class="work-link">Request Estimate →</a>
     </div>
     <p style="background-color:var(--bg); color:var(--mid); margin-bottom:32px;">Commercial. Residential. Estate.</p>
 
-```
 <!-- Estate showcase - 4 photos -->
 <div class="section-eyebrow" style="margin-bottom:12px;">Estate &amp; Custom</div>
 <div class="work-grid" style="margin-bottom:16px;">
@@ -252,7 +272,6 @@
     <div class="photo-label">Garage — finished ceiling with lighting</div>
   </div>
 </div>
-```
 
   </div>
 </section>
@@ -260,7 +279,7 @@
 <section class="how-bg">
   <div class="section-inner">
     <div class="section-eyebrow">How We Work</div>
-    <h2 class="section-title">The standard<br>does not change.</h2>
+    <h2 class="section-title">The standard <br>does not change.</h2>
     <p class="how-intro">Every project receives the same level of care — from the first coat to the last, from the main floor to the garage. The scope changes. The standard does not.</p>
     <div class="how-grid">
       <div class="how-item"><div class="how-num">01</div><div class="how-title">Honest Pricing</div><div class="how-desc">Piece work, hourly, or day rate — whichever is fair for the scope. Labour and materials are invoiced separately. Materials are purchased by OFT and passed through at cost. No markup. Ever.</div></div>
@@ -279,7 +298,7 @@
     <div class="contact-grid">
       <div>
         <div class="section-eyebrow">Get in Touch</div>
-        <h2 class="section-title">Request<br>an estimate.</h2>
+        <h2 class="section-title">Request <br>an estimate.</h2>
         <p style="background-color:var(--bg); color:var(--mid); margin-bottom:36px;">Serving Kitchener, Ontario and surrounding areas. Residential, commercial, and estate projects welcome. Reach out by email or through the form.</p>
         <div class="contact-detail"><div class="contact-label">Email</div><a href="mailto:optimalfinishtaping@gmail.com" class="contact-value">optimalfinishtaping@gmail.com</a></div>
         <div class="contact-detail"><div class="contact-label">Service Area</div><span class="contact-value">Kitchener, Ontario and beyond</span></div>
@@ -288,11 +307,11 @@
       <div>
         <h3 style="background-color:var(--bg); color:var(--dark); font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:300; margin-bottom:6px;">Tell us about your project.</h3>
         <p style="background-color:var(--bg); color:var(--light); font-size:13px; margin-bottom:28px;">We will follow up within one business day.</p>
-        <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" placeholder="Your name"></div>
-        <div class="form-group"><label class="form-label">Phone</label><input type="tel" class="form-input" placeholder="Your number"></div>
-        <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="Your email"></div>
+        <div class="form-group"><label class="form-label">First Name</label><input type="text" id="f-name" class="form-input" placeholder="Your name" required></div>
+        <div class="form-group"><label class="form-label">Phone</label><input type="tel" id="f-phone" class="form-input" placeholder="Your number"></div>
+        <div class="form-group"><label class="form-label">Email</label><input type="email" id="f-email" class="form-input" placeholder="Your email" required></div>
         <div class="form-group"><label class="form-label">Project Type</label>
-          <select class="form-select">
+          <select id="f-type" class="form-select">
             <option value="">Select project type</option>
             <option>Residential — New Build</option>
             <option>Residential — Renovation</option>
@@ -303,8 +322,9 @@
             <option>Other</option>
           </select>
         </div>
-        <div class="form-group"><label class="form-label">Project Details</label><textarea class="form-textarea" placeholder="Tell us about your project — location, scope, timeline, finish level if known."></textarea><p class="form-note">OFT purchases and supplies all materials at purchase price with no markup. Feel free to include any material questions in your message.</p></div>
-        <button type="button" class="btn-submit">Send Enquiry</button>
+        <div class="form-group"><label class="form-label">Project Details</label><textarea id="f-details" class="form-textarea" placeholder="Tell us about your project — location, scope, timeline, finish level if known." required></textarea><p class="form-note">OFT purchases and supplies all materials at purchase price with no markup. Feel free to include any material questions in your message.</p></div>
+        <button type="button" id="f-send" class="btn-submit">Send Enquiry</button>
+        <p id="f-status" class="form-status" role="status" aria-live="polite"></p>
       </div>
     </div>
   </div>
@@ -319,6 +339,110 @@
     <div class="footer-copy">&copy; 2026 Optimal Finish Taping &middot; Kitchener, Ontario</div>
   </div>
 </footer>
+
+<script>
+/* Estimate-form send handler.
+   Added 2026-08-18. Until this date the page carried NO script at all: the Send Enquiry
+   button was <button type="button"> with nothing bound to it, and there was no <form>
+   element, so every enquiry anyone ever typed was silently discarded. This restores a
+   working path with no third-party dependency — it validates, then hands a fully
+   composed message to the visitor's own mail app addressed to OFT.
+   Known limit, stated rather than hidden: if a visitor has no mail app set up, the
+   handoff can fail silently on their side, so the status line always shows the address
+   and asks them to confirm the message actually opened. A hosted form service is the
+   stronger upgrade and needs an account decision from Erik. */
+(function () {
+  var TO = 'optimalfinishtaping@gmail.com';
+  var btn = document.getElementById('f-send');
+  if (!btn) return;
+
+  var fields = [
+    { id: 'f-name',    label: 'First Name',      required: true  },
+    { id: 'f-phone',   label: 'Phone',           required: false },
+    { id: 'f-email',   label: 'Email',           required: true  },
+    { id: 'f-type',    label: 'Project Type',    required: false },
+    { id: 'f-details', label: 'Project Details', required: true  }
+  ];
+
+  function errorNode(el) {
+    var n = el.parentNode.querySelector('.field-error');
+    if (!n) {
+      n = document.createElement('p');
+      n.className = 'field-error';
+      el.parentNode.appendChild(n);
+    }
+    return n;
+  }
+
+  function clear(el) {
+    el.classList.remove('is-error');
+    var n = el.parentNode.querySelector('.field-error');
+    if (n) n.classList.remove('show');
+  }
+
+  function fail(el, msg) {
+    el.classList.add('is-error');
+    var n = errorNode(el);
+    n.textContent = msg;
+    n.classList.add('show');
+  }
+
+  function status(msg, ok) {
+    var s = document.getElementById('f-status');
+    s.innerHTML = msg;
+    s.className = 'form-status show ' + (ok ? 'ok' : 'bad');
+  }
+
+  fields.forEach(function (f) {
+    var el = document.getElementById(f.id);
+    if (el) el.addEventListener('input', function () { clear(el); });
+  });
+
+  btn.addEventListener('click', function () {
+    var vals = {}, firstBad = null;
+
+    fields.forEach(function (f) {
+      var el = document.getElementById(f.id);
+      if (!el) return;
+      clear(el);
+      var v = (el.value || '').trim();
+      vals[f.id] = v;
+      if (f.required && !v) {
+        fail(el, 'Please fill in your ' + f.label.toLowerCase() + '.');
+        if (!firstBad) firstBad = el;
+      }
+    });
+
+    var email = vals['f-email'];
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      var e = document.getElementById('f-email');
+      fail(e, 'That email address does not look right.');
+      if (!firstBad) firstBad = e;
+    }
+
+    if (firstBad) {
+      status('Please check the highlighted fields above. Or email us directly at <a href="mailto:' + TO + '">' + TO + '</a>.', false);
+      firstBad.focus();
+      return;
+    }
+
+    var subject = 'Estimate request — ' + vals['f-name'] + (vals['f-type'] ? ' — ' + vals['f-type'] : '');
+    var body =
+      'Name: '         + vals['f-name'] + '\n' +
+      'Phone: '        + (vals['f-phone'] || '(not given)') + '\n' +
+      'Email: '        + vals['f-email'] + '\n' +
+      'Project type: ' + (vals['f-type'] || '(not specified)') + '\n\n' +
+      'Project details:\n' + vals['f-details'] + '\n\n' +
+      '— Sent from optimalfinishtaping.ca';
+
+    window.location.href = 'mailto:' + TO +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body='    + encodeURIComponent(body);
+
+    status('Your email app should now be opening with this enquiry ready to send — <strong>please press send in it to reach us.</strong> If nothing opened, copy your details to <a href="mailto:' + TO + '">' + TO + '</a> and we will reply within one business day.', true);
+  });
+})();
+</script>
 
 </body>
 </html>
