@@ -28,8 +28,24 @@
 <style>
   /* Dark/gold scheme — palette inverted from the original white version while keeping variable names. Semantics now: --bg = sheet (dark), --bg-warm / --bg-tint = lifted dark variants for alternate sections, --dark = primary text (cream), --mid / --light = secondary / tertiary text. Gold accents unchanged in role. Sampled from the invoice template (logo IMG_1565, locked 2026-05-14). */
   :root { --gold: #CAA76F; --gold-light: #DDB988; --dark: #ECE2CD; --mid: #C9BDA3; --light: #8D8472; --rule: #3A342C; --bg: #111010; --bg-warm: #1A1816; --bg-tint: #1F1C19; }
-  .logo-banner { background-color: var(--bg); width: 100%; background-image: url(images/hero-banner.png); background-size: cover; background-position: center; background-repeat: no-repeat; }
-  .logo-banner img { width: 100%; max-width: 768px; height: 360px; max-height: 50vw; object-fit: cover; object-position: center 33%; display: block; margin: 0 auto; -webkit-mask-image: radial-gradient(ellipse at center, black 70%, transparent 100%); mask-image: radial-gradient(ellipse at center, black 70%, transparent 100%); }
+  /* Changed 2026-09-03. The logo is now vector artwork on this page's own
+     background, not a photograph of the logo on a dark textured card.
+     Three things went with that and each had a reason:
+       background-image  the hero-banner.png texture was only ever visible
+                         behind a photo set to `cover`. Under `contain` it
+                         shows either side of the artwork as mottled panels.
+       object-fit        `cover` CROPS. The lockup is far wider than this
+                         768x360 band, so cover would cut its top and bottom
+                         off. `contain` fits the whole mark in.
+       mask-image        the radial fade existed to feather the photograph's
+                         card edges into the page. Vector art on the same
+                         background has no edges to hide, and the mask only
+                         dimmed the artwork's own corners.
+     The file itself is images/oft-lockup.png, rendered from the vector at
+     the screen-brightened level - the print finish is darkened x0.92 for
+     ink on paper and reads flat on a screen. */
+  .logo-banner { background-color: var(--bg); width: 100%; }
+  .logo-banner img { width: 100%; max-width: 768px; height: 360px; max-height: 50vw; object-fit: contain; display: block; margin: 0 auto; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body { background-color: var(--bg); color: var(--dark); font-family: 'Montserrat', sans-serif; font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
@@ -166,7 +182,7 @@
   </div>
 </nav>
 
-<div class="logo-banner"><img src="images/optimal-finish-taping.png" alt="Optimal Finish Taping" width="902" height="601" fetchpriority="high" decoding="async"></div>
+<div class="logo-banner"><img src="images/oft-lockup.png" alt="Optimal Finish Taping" width="1536" height="720" fetchpriority="high" decoding="async"></div>
 
 <div class="hero">
   <h1 class="hero-eyebrow">Drywall Finishing · Kitchener, Ontario</h1>
