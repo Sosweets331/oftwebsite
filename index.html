@@ -163,7 +163,11 @@
     .work-grid { grid-template-columns: 1fr; } .work-grid-3 { grid-template-columns: 1fr 1fr; }
     .ba-grid { grid-template-columns: 1fr; } .how-grid { grid-template-columns: 1fr; }
     .contact-grid { grid-template-columns: 1fr; gap: 40px; } .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+    /* Added 2026-12-15: 16px, because iPhones zoom in on a field with smaller text. */
+    .form-input, .form-select, .form-textarea { font-size: 16px; }
   }
+  /* Added 2026-12-15: on the smallest phones the bar's text ran to four lines and the name was cut off. */
+  @media (max-width: 374px) { .nav-sub { display: none; } }
 </style>
 </head>
 <body>
